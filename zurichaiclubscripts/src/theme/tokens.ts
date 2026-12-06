@@ -57,6 +57,16 @@ export function sharedCss(width: number, height: number): string {
       line-height: 0.94;
       z-index: 2;
     }
+    .brand-logo {
+      display: block;
+      width: min(var(--brand-logo-width, 318px), 72vw);
+      height: auto;
+    }
+    .brand > .brand-logo + .brand-url {
+      margin-top: 7px;
+      font-size: var(--brand-logo-url-size, 22px);
+      line-height: 1.1;
+    }
     .brand-title {
       font-family: var(--font-heading);
       font-weight: 800;

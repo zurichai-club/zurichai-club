@@ -1,3 +1,4 @@
+import { isClubBrandTitle, renderClubLogo } from "../clubBrand";
 import { sharedCss } from "../theme/tokens";
 
 type DocumentOptions = {
@@ -30,11 +31,13 @@ export function renderDocument(options: DocumentOptions): string {
 }
 
 export function renderBrand(meetupTitle: string, meetupUrl: string): string {
-  const chipTitle = toBrandTitle(meetupTitle);
+  const title = isClubBrandTitle(meetupTitle)
+    ? renderClubLogo()
+    : `<div class="brand-title">${toBrandTitle(meetupTitle)}</div>`;
 
   return `
     <div class="brand">
-      <div class="brand-title">${chipTitle}</div>
+      ${title}
       <div class="brand-url">${escapeHtml(meetupUrl)}</div>
     </div>
   `;

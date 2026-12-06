@@ -95,6 +95,7 @@ export function renderAnnouncementTemplate(data: AnnouncementData, size: Templat
 
     /* ── Brand ── */
     .announcement .brand {
+      --brand-logo-width: 300px;
       left: 56px;
       top: 44px;
       line-height: 0.9;
@@ -147,7 +148,7 @@ export function renderAnnouncementTemplate(data: AnnouncementData, size: Templat
     .announcement .ann-copy {
       position: absolute;
       left: 56px;
-      top: 315px;
+      top: 330px;
       width: 510px;
       z-index: 4;
       color: #ffffff;
@@ -167,21 +168,22 @@ export function renderAnnouncementTemplate(data: AnnouncementData, size: Templat
     .announcement .ann-copy h1 {
       margin: 0;
       font-family: var(--font-heading);
-      font-size: 100px;
-      line-height: 0.88;
+      font-size: 82px;
+      line-height: 0.92;
       letter-spacing: -0.05em;
       font-weight: 800;
       text-transform: uppercase;
+      text-wrap: balance;
       /* Hard offset shadow for brutalist 3-D depth */
       text-shadow:
         5px 5px 0 #000000,
         -1px -1px 0 rgba(0,0,0,0.3);
     }
     .announcement .ann-copy p {
-      margin: 20px 0 0;
+      margin: 16px 0 0;
       font-family: var(--font-body);
-      font-size: 36px;
-      line-height: 1.25;
+      font-size: 32px;
+      line-height: 1.17;
       font-weight: 700;
       color: rgba(255,255,255,0.88);
       text-shadow: 0 2px 12px rgba(0,0,0,0.55);
@@ -318,7 +320,7 @@ export function renderAnnouncementTemplate(data: AnnouncementData, size: Templat
       margin-top: 8px;
       font-family: var(--font-heading);
       color: #ffffff;
-      font-size: 72px;
+      font-size: 58px;
       line-height: 0.92;
       font-weight: 800;
       text-transform: uppercase;

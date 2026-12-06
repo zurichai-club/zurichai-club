@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ClubLogo from "../components/ClubLogo.astro";
 import NewsletterForm from "../components/NewsletterForm.astro";
 import { getCollection } from "astro:content";
 
@@ -36,7 +37,7 @@ const formatMeetupTime = (meetup) =>
     : meetup.data.time;
 
 const marqueeLabel = latestMeetup
-  ? `LATEST EVENT: ${formatDateShort(latestMeetup.data.date)} // ${latestMeetup.data.title.toUpperCase()} // ${latestMeetup.data.location.toUpperCase()} //`
+  ? `LATEST EVENT: ${formatDateShort(latestMeetup.data.date)} // ${(latestMeetup.data.theme ?? latestMeetup.data.title).toUpperCase()} // ${latestMeetup.data.location.toUpperCase()} //`
   : "NO EVENTS SCHEDULED //";
 
 const marqueeItems = Array.from({ length: 12 }, () => marqueeLabel);
@@ -61,10 +62,7 @@ const subscribeHref = `${import.meta.env.BASE_URL}subscribe/`;
         <div class="beta-tag">BETA_V.0.9</div>
       </div>
       <h1 class="hero__title">
-        ZÜRICH_AI
-        <br />
-        <span class="text-stroke">CLUB</span>
-        <span class="hero__glow"></span>
+        <ClubLogo />
       </h1>
       <div class="hero__intro">
         <p class="hero__lead mono uppercase">
@@ -127,7 +125,7 @@ const subscribeHref = `${import.meta.env.BASE_URL}subscribe/`;
                 class="next-meetup__title-link"
                 href={meetupHref(nextMeetup.slug)}
               >
-                {nextMeetup.data.title}
+                {nextMeetup.data.theme ?? nextMeetup.data.title}
               </a>
             )}
           </h2>
@@ -388,7 +386,7 @@ const subscribeHref = `${import.meta.env.BASE_URL}subscribe/`;
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <div>
-        <div class="site-footer__brand">AI_MEETUP</div>
+        <div class="site-footer__brand"><ClubLogo inverted /></div>
         <p class="site-footer__meta">EST. ZÜRICH 2024</p>
       </div>
       <div class="site-footer__links">

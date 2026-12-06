@@ -1,3 +1,5 @@
+import { clubName } from "../../../src/brand";
+import { isClubBrandTitle, renderClubLogo } from "../clubBrand";
 import type { WelcomeDeckData } from "../schemas";
 import { escapeHtml, renderBrand, renderDocument } from "./shared";
 
@@ -119,7 +121,10 @@ export function renderWelcomeDeckTemplate(data: WelcomeDeckData, size: TemplateS
     }
 
     .welcome-page {
-      background: #000000 !important;
+      background-color: #141414;
+      background-image: linear-gradient(#242424 1px, transparent 1px),
+        linear-gradient(90deg, #242424 1px, transparent 1px);
+      background-size: 48px 48px;
     }
 
     .welcome-page::before {
@@ -165,6 +170,8 @@ export function renderWelcomeDeckTemplate(data: WelcomeDeckData, size: TemplateS
     }
 
     .deck-page .brand {
+      --brand-logo-width: 380px;
+      --brand-logo-url-size: 26px;
       left: 76px;
       top: 62px;
       line-height: 0.9;
@@ -220,6 +227,18 @@ export function renderWelcomeDeckTemplate(data: WelcomeDeckData, size: TemplateS
       display: none;
     }
 
+    .welcome-copy .brand-logo {
+      width: 300px;
+      max-height: 158px;
+      object-fit: contain;
+      margin: 0 auto 20px;
+    }
+
+    .welcome-page .welcome-copy:has(> .brand-logo) {
+      top: 43%;
+      width: min(82%, 1380px);
+    }
+
     .welcome-copy::before,
     .speaker-copy::before {
       content: "";
@@ -264,6 +283,10 @@ export function renderWelcomeDeckTemplate(data: WelcomeDeckData, size: TemplateS
       font-size: 150px;
       text-align: center;
       text-shadow: 6px 6px 0 rgba(0,0,0,0.36);
+    }
+
+    .welcome-page .welcome-copy:has(> .brand-logo) h1 {
+      font-size: 136px;
     }
 
     .welcome-copy p:not(.deck-kicker) {
@@ -1089,12 +1112,21 @@ export function renderWelcomeDeckTemplate(data: WelcomeDeckData, size: TemplateS
 }
 
 function renderWelcomePage(data: WelcomeDeckData, sponsors: ResolvedSponsor[]): string {
+  const useClubLogo = isClubBrandTitle(data.meetupTitle);
+  const brandName = useClubLogo ? clubName : data.meetupTitle;
+  const image = data.logoUrl
+    ? `<img class="brand-logo" src="${escapeHtml(data.logoUrl)}" alt="${escapeHtml(brandName)}" />`
+    : useClubLogo ? renderClubLogo("dark") : "";
+  const brand = data.showLogoOnWelcome && image
+    ? image
+    : `<p class="deck-kicker">${escapeHtml(brandName)}</p>`;
+
   return `
     <section class="poster deck-page welcome-page">
       ${data.backgroundImageUrl ? `<img class="welcome-photo-bg" src="${escapeHtml(data.backgroundImageUrl)}" alt="" />` : ""}
       <div class="split-line" aria-hidden="true"></div>
       <section class="welcome-copy">
-        <p class="deck-kicker">${escapeHtml(data.meetupTitle)}</p>
+        ${brand}
         <h1>${escapeHtml(data.eventTitle)}</h1>
         ${data.eventSubtitle ? `<p>${escapeHtml(data.eventSubtitle)}</p>` : ""}
       </section>

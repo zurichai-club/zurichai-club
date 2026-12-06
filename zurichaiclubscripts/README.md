@@ -101,6 +101,8 @@ npx tsx src/generate.ts \
 `welcome-deck`:
 - `eventTitle`
 - `eventSubtitle` (optional)
+- `logoUrl` (optional welcome-slide logo override)
+- `showLogoOnWelcome` (set to `false` for a text-only welcome-slide credit)
 - `sponsorCatalogPath` or inline `sponsorCatalog`
 - `sponsorUrls[]` (URLs looked up in the sponsor catalog)
 - `aboutMeetup` optional about/founders slides (`title`, `details[]`, `foundersTitle`, `founders[]`)
@@ -111,6 +113,7 @@ npx tsx src/generate.ts \
 ## Notes
 
 - Current templates are intentionally strict to keep brand consistency.
+- Club wordmarks come from the site's City Bar SVGs. Older `meetupTitle` values such as `Zurich AI Meetup` resolve to the new club mark, and custom titles still render as text.
 - To create variants, duplicate template files and adjust layout constants only.
 - `photoUrl` and `logoUrl` accept hosted URLs, `file://` URLs, absolute paths, repo-relative local image paths, and inline `data:` URLs as shown in `data/welcome-deck.example.json`.
 - Welcome deck QR slides are generated from their configured `url` values with the local `qrencode` CLI when `qrImageUrl` is omitted. Founder contact QR codes are generated from `contactUrl`, or from `email` as a `mailto:` link when `contactUrl` is omitted.

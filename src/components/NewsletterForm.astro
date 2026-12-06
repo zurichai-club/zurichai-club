@@ -1,4 +1,6 @@
 ---
+import { clubName } from "../brand";
+
 const newsletterEndpoint = "https://r311wbgir0.execute-api.eu-central-1.amazonaws.com/prod";
 const privacyHref = `${import.meta.env.BASE_URL}privacy/`;
 ---
@@ -7,7 +9,7 @@ const privacyHref = `${import.meta.env.BASE_URL}privacy/`;
   <input type="email" name="email" placeholder="EMAIL_ADDRESS" autocomplete="email" required />
   <label class="newsletter-form__consent">
     <input type="checkbox" name="consentVersion" value="2026-07-14" required />
-    I agree to receive Zurich AI Club newsletter emails. <a href={privacyHref}>Privacy</a>
+    I agree to receive {clubName} newsletter emails. <a href={privacyHref}>Privacy</a>
   </label>
   <input class="newsletter-form__honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
   <button class="button button--invert" type="submit">Submit</button>

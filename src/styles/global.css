@@ -121,11 +121,6 @@ textarea {
   text-transform: uppercase;
 }
 
-.text-stroke {
-  -webkit-text-stroke: 2px var(--ink);
-  color: transparent;
-}
-
 .brutal-border {
   border: var(--border);
   box-shadow: var(--shadow);
@@ -208,7 +203,7 @@ textarea {
 
 .hero__content {
   position: relative;
-  padding: clamp(3rem, 8vw, 6rem) 0;
+  padding: clamp(2.25rem, 5vw, 4.5rem) 0;
 }
 
 .beta-tag {
@@ -239,28 +234,11 @@ textarea {
 }
 
 .hero__title {
-  font-size: clamp(3.2rem, 10vw, 8rem);
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  line-height: 0.85;
-  text-transform: uppercase;
-  position: relative;
-}
-
-.hero__glow {
-  position: absolute;
-  width: 9rem;
-  height: 9rem;
-  background: var(--accent);
-  opacity: 0.45;
-  filter: blur(50px);
-  left: -2rem;
-  top: -3rem;
-  z-index: -1;
+  width: min(100%, 32.5rem);
 }
 
 .hero__intro {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
   padding: 1.5rem;
   border-left: var(--border);
   background: rgba(var(--surface-rgb), 0.85);
@@ -928,9 +906,8 @@ textarea {
 }
 
 .site-footer__brand {
-  font-size: 2.5rem;
-  font-weight: 900;
-  letter-spacing: -0.04em;
+  width: min(12rem, 100%);
+  margin-bottom: 0.75rem;
 }
 
 .site-footer__meta {

@@ -1,4 +1,5 @@
 ---
+import { clubName } from "../../brand";
 import SponsorStrip from "../../components/SponsorStrip.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
@@ -34,7 +35,7 @@ const showRsvp = rsvpUrl && rsvpUrl !== currentPath;
 const calendarHref = `${import.meta.env.BASE_URL}calendar/${meetup.slug}.ics`;
 ---
 
-<BaseLayout title={`${meetup.data.title} | Zurich AI Club`}>
+<BaseLayout title={`${meetup.data.title} | ${clubName}`}>
   <article>
     <header class="meetup-hero">
       <div class="meetup-hero__texture"></div>
@@ -46,7 +47,7 @@ const calendarHref = `${import.meta.env.BASE_URL}calendar/${meetup.slug}.ics`;
           ))}
           {isSoldOut && <span class="tag tag--sold">SOLD OUT</span>}
         </div>
-        <div class="meetup-hero__eyebrow">Zürich AI Meetup presents</div>
+        <div class="meetup-hero__eyebrow">{clubName} presents</div>
         <h1 class="meetup-hero__title">{theme}</h1>
         <div class="meetup-facts" aria-label="Event details">
           <div class="meetup-fact">

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { clubName } from "../../src/brand";
 
 const sponsorSchema = z.object({
   name: z.string().min(1),
@@ -40,7 +41,7 @@ const aboutMeetupSchema = z.object({
 });
 
 const baseEventSchema = z.object({
-  meetupTitle: z.string().default("Zurich AI Meetup"),
+  meetupTitle: z.string().default(clubName),
   meetupUrl: z.string().default("ZURICHAI.CLUB"),
   eventDateLabel: z.string().min(1),
   eventTimeLabel: z.string().min(1),
@@ -69,7 +70,7 @@ export const announcementSchema = baseEventSchema.extend({
 });
 
 export const welcomeDeckSchema = z.object({
-  meetupTitle: z.string().default("Zurich AI Meetup"),
+  meetupTitle: z.string().default(clubName),
   meetupUrl: z.string().default("ZURICHAI.CLUB"),
   eventTitle: z.string().min(1),
   eventSubtitle: z.string().min(1).optional(),

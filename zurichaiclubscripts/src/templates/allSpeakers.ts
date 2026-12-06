@@ -18,18 +18,28 @@ const DEFAULT_CARD_POSITIONS = [
   { left: 760, top: 720, width: 240, height: 260 }
 ];
 
-const FINAL_LINEUP_CARD_POSITIONS = [
+const THREE_SPEAKER_CARD_POSITIONS = [
   { left: 510, top: 80, width: 300, height: 340 },
-  { left: 725, top: 330, width: 300, height: 315 },
-  { left: 500, top: 655, width: 250, height: 235 },
-  { left: 780, top: 655, width: 220, height: 210 }
+  { left: 720, top: 400, width: 310, height: 340 },
+  { left: 500, top: 660, width: 270, height: 275 }
+];
+
+const FINAL_LINEUP_CARD_POSITIONS = [
+  { left: 520, top: 80, width: 245, height: 320 },
+  { left: 785, top: 80, width: 245, height: 320 },
+  { left: 520, top: 430, width: 245, height: 320 },
+  { left: 785, top: 430, width: 245, height: 320 }
 ];
 
 const CARD_ROTATIONS = ["-2deg", "1.5deg", "-1deg", "2deg"];
 
 export function renderAllSpeakersTemplate(data: AllSpeakersData, size: TemplateSize): string {
   const { width, height } = size;
-  const cardPositions = data.speakers.length >= 4 ? FINAL_LINEUP_CARD_POSITIONS : DEFAULT_CARD_POSITIONS;
+  const cardPositions = data.speakers.length >= 4
+    ? FINAL_LINEUP_CARD_POSITIONS
+    : data.speakers.length === 3
+      ? THREE_SPEAKER_CARD_POSITIONS
+      : DEFAULT_CARD_POSITIONS;
   const cards = data.speakers
     .map((speaker, idx) => {
       const position = cardPositions[idx];
@@ -43,7 +53,7 @@ export function renderAllSpeakersTemplate(data: AllSpeakersData, size: TemplateS
     .join("");
 
   const body = `
-    <main class="poster all-speakers">
+    <main class="poster all-speakers speaker-count-${data.speakers.length}">
       <div class="split-line" aria-hidden="true"></div>
       ${renderBrand(data.meetupTitle, data.meetupUrl)}
 
@@ -187,15 +197,15 @@ export function renderAllSpeakersTemplate(data: AllSpeakersData, size: TemplateS
     .all-speakers .all-copy p {
       margin: 18px 0 0;
       font-family: var(--font-body);
-      font-size: 38px;
+      font-size: 34px;
       line-height: 1.16;
       font-weight: 700;
       color: #ffffff;
-      max-height: 134px;
+      max-height: 180px;
       padding-bottom: 10px;
       overflow: hidden;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 4;
       -webkit-box-orient: vertical;
     }
 
@@ -343,6 +353,9 @@ export function renderAllSpeakersTemplate(data: AllSpeakersData, size: TemplateS
       background: #ffffff;
       color: #000000;
       padding: 14px 16px 14px;
+    }
+    .all-speakers.speaker-count-3 .sponsors-block {
+      width: 250px;
     }
     .all-speakers .sponsors-title {
       margin: 0;

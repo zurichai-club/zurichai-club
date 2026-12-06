@@ -1,5 +1,6 @@
 import { getCollection } from "astro:content";
 import type { APIContext } from "astro";
+import { clubName } from "../../brand";
 
 export const prerender = true;
 
@@ -66,7 +67,7 @@ export async function GET({ params, site }: APIContext) {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Zurich AI Club//EN",
+    `PRODID:-//${clubName}//EN`,
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

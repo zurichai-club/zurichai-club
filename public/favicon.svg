@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#ff1f1f" />
-  <text x="50%" y="54%" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#fff">AI</text>
+  <title>Zurich Applied AI Club</title>
+  <rect width="64" height="50" fill="#171717" />
+  <rect y="50" width="64" height="14" fill="#c52620" />
+  <path fill="#f4f2ee" transform="translate(-204.9 -11.2) scale(.8)"
+    d="M271.26 67.4 282.86 24H297.36L308.96 67.4H300.38L297.99 57.85H282.23L279.83 67.4ZM284.18 50.29H296.03L290.68 29.15H289.54ZM312.68 67.4V24H321V67.4Z" />
 </svg>

@@ -155,7 +155,7 @@ export function renderSingleSpeakerTemplate(data: SingleSpeakerData, size: Templ
       display: block;
     }
     .single-speaker .speaker-heading--compact {
-      font-size: 78px;
+      font-size: 70px;
       line-height: 0.9;
       letter-spacing: -0.055em;
     }
@@ -280,7 +280,7 @@ export function renderSingleSpeakerTemplate(data: SingleSpeakerData, size: Templ
       margin-top: 8px;
       font-family: var(--font-heading);
       color: #ffffff;
-      font-size: 68px;
+      font-size: 58px;
       line-height: 0.92;
       font-weight: 800;
       text-transform: uppercase;
@@ -364,7 +364,7 @@ function needsCompactHeading(name: string): boolean {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   const longestPart = parts.reduce((longest, part) => Math.max(longest, part.length), 0);
 
-  return longestPart >= 11 || name.length >= 21;
+  return longestPart >= 9 || name.length >= 21;
 }
 
 function renderSpeakerHeading(name: string): string {
