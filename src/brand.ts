@@ -1,1 +1,1 @@
-export const clubName = "Zurich Applied AI Club";
+export const clubName = "Zürich Applied AI Club";
