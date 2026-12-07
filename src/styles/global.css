@@ -1,8 +1,10 @@
 :root {
   --bg: #ffffff;
   --fg: #0a0a0a;
-  --accent: #ff1f1f;
-  --accent-dark: #c40000;
+  --accent: #c52620;
+  --accent-on-dark: #ff5148;
+  --accent-text: var(--accent);
+  --accent-text-inverse: var(--accent-on-dark);
   --muted: #f6f6f6;
   --grid: #e5e5e5;
   --surface: #ffffff;
@@ -15,7 +17,6 @@
   --shadow-color: #000000;
   --text-muted: #444444;
   --text-muted-strong: #bdbdbd;
-  --cursor-trail-color: #ff1f1f;
   --shadow: 8px 8px 0 var(--shadow-color);
   --shadow-sm: 4px 4px 0 var(--shadow-color);
   --border: 4px solid var(--border-color);
@@ -34,6 +35,8 @@ html {
   :root {
     --bg: #0b0b0b;
     --fg: #f2f2f2;
+    --accent-text: var(--accent-on-dark);
+    --accent-text-inverse: var(--accent);
     --muted: #151515;
     --grid: #1f1f1f;
     --surface: #141414;
@@ -190,12 +193,12 @@ textarea {
   inset: 0;
   background-image: repeating-linear-gradient(
       135deg,
-      rgba(var(--ink-rgb), 0.2) 0,
-      rgba(var(--ink-rgb), 0.2) 2px,
+      rgb(var(--ink-rgb) / 0.2) 0,
+      rgb(var(--ink-rgb) / 0.2) 2px,
       transparent 2px,
       transparent 6px
     ),
-    linear-gradient(120deg, rgba(255, 31, 31, 0.35), transparent 60%);
+    linear-gradient(120deg, color-mix(in srgb, var(--accent) 35%, transparent), transparent 60%);
   opacity: 0.08;
   mix-blend-mode: multiply;
   pointer-events: none;
@@ -497,7 +500,7 @@ textarea {
 }
 
 .manifesto__index {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 900;
   font-size: 1.1rem;
 }
@@ -607,7 +610,7 @@ textarea {
 }
 
 .event-card:hover {
-  background: rgba(255, 31, 31, 0.06);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
   padding-left: 2.8rem;
 }
 
@@ -633,7 +636,7 @@ textarea {
 }
 
 .event-card__title a:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .tag-group {
@@ -926,7 +929,7 @@ textarea {
 }
 
 .site-footer__links a:hover {
-  color: var(--accent);
+  color: var(--accent-text-inverse);
   text-decoration: underline;
   text-decoration-style: wavy;
 }
@@ -941,11 +944,11 @@ textarea {
 .meetup-hero__texture {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(120deg, rgba(255, 31, 31, 0.2), transparent 70%),
+  background-image: linear-gradient(120deg, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%),
     repeating-linear-gradient(
       135deg,
-      rgba(var(--ink-rgb), 0.15) 0,
-      rgba(var(--ink-rgb), 0.15) 2px,
+      rgb(var(--ink-rgb) / 0.15) 0,
+      rgb(var(--ink-rgb) / 0.15) 2px,
       transparent 2px,
       transparent 6px
     );
@@ -988,7 +991,7 @@ textarea {
 
 .meetup-hero__eyebrow {
   margin-bottom: 0.65rem;
-  color: var(--accent-dark);
+  color: var(--accent-text);
 }
 
 .meetup-facts {
@@ -1042,7 +1045,7 @@ textarea {
 
 .section-heading__kicker {
   display: block;
-  color: var(--accent-dark);
+  color: var(--accent-text);
   margin-bottom: 0.4rem;
 }
 
@@ -1096,7 +1099,7 @@ textarea {
 }
 
 .lineup-card__speaker a:hover {
-  color: var(--accent-dark);
+  color: var(--accent-text);
   text-decoration: underline;
 }
 
